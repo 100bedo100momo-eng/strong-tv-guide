@@ -1,0 +1,58 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Strong TV Guide — Design tokens (Appendix A). Re-brand by changing --brand-red + palette. */
+:root {
+  --brand-red: #E50914;
+  --primary: #B8000B; --on-primary: #FFFFFF; --primary-container: #E50914; --on-primary-container: #FFF7F6;
+  --secondary: #545F73; --on-secondary: #FFFFFF; --secondary-container: #D5E0F8; --on-secondary-container: #586377;
+  --tertiary: #7F4F00; --on-tertiary: #FFFFFF; --tertiary-container: #A06500; --on-tertiary-container: #FFF7F1;
+  --error: #B91A24; --on-error: #FFFFFF; --error-container: #FFDAD7; --on-error-container: #930013;
+  --background: #F8F9FF; --on-background: #0B1C30;
+  --surface: #F8F9FF; --surface-dim: #CBDBF5; --surface-bright: #F8F9FF;
+  --surface-container-lowest: #FFFFFF; --surface-container-low: #EFF4FF; --surface-container: #E5EEFF;
+  --surface-container-high: #DCE9FF; --surface-container-highest: #D3E4FE;
+  --on-surface: #0B1C30; --surface-variant: #D3E4FE; --on-surface-variant: #38485D;
+  --outline: #68788F; --outline-variant: #B7C8E1;
+  --inverse-surface: #213145; --inverse-on-surface: #EAF1FF; --inverse-primary: #FFB4AA;
+  --sports: #006E2D; --on-sports: #FFFFFF; --sports-container: #7FFC97; --on-sports-container: #002109;
+  --movies: #861FDD; --on-movies: #FFFFFF; --movies-container: #F0DBFF; --on-movies-container: #2C0051;
+  --series: #0053DB; --on-series: #FFFFFF; --series-container: #DBE1FF; --on-series-container: #00174B;
+  --kids: #855300; --on-kids: #FFFFFF; --kids-container: #FFDDB8; --on-kids-container: #2A1700;
+  --success: #006E2F; --on-success: #FFFFFF; --success-container: #6BFF8F; --on-success-container: #002109;
+  --warning: #855300; --on-warning: #FFFFFF; --warning-container: #FFDDB8; --on-warning-container: #2A1700;
+  --live: #BE0036; --on-live: #FFFFFF; --live-container: #FFDADA; --on-live-container: #40000C;
+}
+.dark {
+  --primary: #FFB4AA; --on-primary: #690003; --primary-container: #E50914; --on-primary-container: #FFF7F6;
+  --secondary: #BCC7DE; --on-secondary: #263143; --secondary-container: #3E495D; --on-secondary-container: #AEB9D0;
+  --tertiary: #FFB95F; --on-tertiary: #472A00; --tertiary-container: #A06500; --on-tertiary-container: #FFF7F1;
+  --error: #FFB3AD; --on-error: #68000A; --error-container: #930013; --on-error-container: #FFDAD7;
+  --background: #031427; --on-background: #D3E4FE;
+  --surface: #031427; --surface-dim: #031427; --surface-bright: #2A3A4F;
+  --surface-container-lowest: #000F21; --surface-container-low: #0B1C30; --surface-container: #102034;
+  --surface-container-high: #1B2B3F; --surface-container-highest: #26364A;
+  --on-surface: #D3E4FE; --surface-variant: #38485D; --on-surface-variant: #B7C8E1;
+  --outline: #8292AA; --outline-variant: #38485D;
+  --inverse-surface: #D3E4FE; --inverse-on-surface: #213145; --inverse-primary: #C0000C;
+  --sports: #62DF7D; --on-sports: #003914; --sports-container: #005320; --on-sports-container: #7FFC97;
+  --movies: #DDB8FF; --on-movies: #490080; --movies-container: #6800B4; --on-movies-container: #F0DBFF;
+  --series: #B4C5FF; --on-series: #002A78; --series-container: #003EA8; --on-series-container: #DBE1FF;
+  --kids: #FFB95F; --on-kids: #472A00; --kids-container: #653E00; --on-kids-container: #FFDDB8;
+  --success: #4AE176; --on-success: #003915; --success-container: #005321; --on-success-container: #6BFF8F;
+  --warning: #FFB95F; --on-warning: #472A00; --warning-container: #653E00; --on-warning-container: #FFDDB8;
+  --live: #FFB3B5; --on-live: #680019; --live-container: #920027; --on-live-container: #FFDADA;
+}
+
+html { -webkit-tap-highlight-color: transparent; }
+body { background: var(--background); color: var(--on-background); font-family: Cairo, Inter, sans-serif; }
+[dir="ltr"] body, .font-en { font-family: Inter, Cairo, sans-serif; }
+.tabular-nums { font-variant-numeric: tabular-nums; }
+.material-symbols-outlined { display:inline-block; width:1em; height:1em; line-height:1 !important; box-sizing:content-box; overflow:hidden; white-space:nowrap; direction:ltr; vertical-align:middle; font-variation-settings:'FILL' 0,'wght' 400,'GRAD' 0,'opsz' 24; }
+.material-symbols-outlined.filled { font-variation-settings:'FILL' 1,'wght' 400,'GRAD' 0,'opsz' 24; }
+.no-scrollbar::-webkit-scrollbar{display:none} .no-scrollbar{scrollbar-width:none}
+.epg-scroll { scrollbar-width: thin; }
+@keyframes pulse-live { 0%,100%{opacity:1} 50%{opacity:.45} }
+.live-dot { animation: pulse-live 1.6s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce){ .live-dot{animation:none} }
