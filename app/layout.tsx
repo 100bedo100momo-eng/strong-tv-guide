@@ -28,7 +28,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;600;700;800&family=Inter:wght@500;600;700;800&display=swap" rel="stylesheet" />
         <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet" />
         <link rel="icon" href="/brand/icon.svg" />
-        <link rel="apple-touch-icon" href="/brand/icon-192.png" />
+        <link rel="apple-touch-icon" href="/api/icon?size=192" />
       </head>
       <body className="bg-background text-on-background font-body antialiased">
         <StoreProvider>

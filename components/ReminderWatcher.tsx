@@ -28,7 +28,7 @@ export default function ReminderWatcher() {
           const subtitle = `${ch?.name_en || ''} • ${formatTime(p.start_at, lang)}`;
           setToast({ title, subtitle });
           if (typeof window !== 'undefined' && 'Notification' in window && Notification.permission === 'granted') {
-            try { new Notification(`${t.startingSoon}: ${title}`, { body: subtitle, icon: '/brand/icon-192.png' }); } catch {}
+            try { new Notification(`${t.startingSoon}: ${title}`, { body: subtitle, icon: '/api/icon?size=192' }); } catch {}
           }
         }
       }
