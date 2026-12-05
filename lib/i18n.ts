@@ -117,6 +117,18 @@ export const ar = {
   rtlPerfect: 'دعم RTL كامل',
   secretsEnv: 'الأسرار في متغيرات البيئة',
   decisions: 'قرارات موثقة في README',
+  alerts: 'التنبيهات',
+  officialAlerts: 'تنبيهات الشبكة الرسمية',
+  myProgramAlerts: 'تنبيهات البرامج والمباريات',
+  enableBrowserAlerts: 'تفعيل إشعارات المتصفح',
+  browserAlertsActive: 'إشعارات المتصفح مفعّلة',
+  startingSoon: 'يبدأ قريباً',
+  devPortal: 'بوابة المطور',
+  devNumber: 'رقم المطور',
+  devNumberPlaceholder: 'أدخل رقم المطور (مثال: 1001)',
+  devLoginSubtitle: 'تسجيل الدخول مخصص للمطورين ومحرري الجداول فقط',
+  newPassword: 'كلمة مرور جديدة',
+  viewerHome: 'واجهة المستخدم',
 };
 
 export const en: typeof ar = {
@@ -236,6 +248,18 @@ export const en: typeof ar = {
   rtlPerfect: 'Full RTL support',
   secretsEnv: 'Secrets in environment variables',
   decisions: 'Decisions documented in README',
+  alerts: 'Alerts',
+  officialAlerts: 'Official Network Alerts',
+  myProgramAlerts: 'Program & Match Reminders',
+  enableBrowserAlerts: 'Enable Browser Notifications',
+  browserAlertsActive: 'Browser notifications enabled',
+  startingSoon: 'Starting soon',
+  devPortal: 'Developer Portal',
+  devNumber: 'Developer Number',
+  devNumberPlaceholder: 'Enter developer number (e.g. 1001)',
+  devLoginSubtitle: 'Restricted access for developers and schedule hosts only',
+  newPassword: 'New password',
+  viewerHome: 'Viewer Home',
 };
 
 export function getDict(lang: Lang) { return lang === 'ar' ? ar : en; }

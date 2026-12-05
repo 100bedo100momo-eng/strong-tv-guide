@@ -3,6 +3,7 @@ import './globals.css';
 import { StoreProvider } from '@/lib/store';
 import BottomNav from '@/components/BottomNav';
 import TopHeader from '@/components/TopHeader';
+import ReminderWatcher from '@/components/ReminderWatcher';
 
 export const metadata: Metadata = {
   title: 'Strong — TV Guide',
@@ -33,6 +34,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <StoreProvider>
           <div className="min-h-screen flex flex-col pb-24">
             <TopHeader />
+            <ReminderWatcher />
             {children}
           </div>
           <BottomNav />

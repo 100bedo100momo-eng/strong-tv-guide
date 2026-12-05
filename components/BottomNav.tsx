@@ -8,13 +8,19 @@ export default function BottomNav() {
   const { lang } = useStore();
   const t = getDict(lang);
   const path = usePathname();
+
+  if (path.startsWith('/admin') || path.startsWith('/dev') || path.startsWith('/embed')) {
+    return null;
+  }
+
   const items = [
-    { href: '/', icon: 'calendar_view_day', label: t.guide, active: path === '/' },
+    { href: '/', icon: 'calendar_view_day', label: t.guide, active: path === '/' || path.startsWith('/channel') },
     { href: '/now', icon: 'sensors', label: t.now, active: path === '/now' },
+    { href: '/alerts', icon: 'notifications', label: t.alerts, active: path === '/alerts' },
     { href: '/favorites', icon: 'favorite', label: t.favorites, active: path === '/favorites' },
     { href: '/search', icon: 'search', label: t.search, active: path === '/search' },
-    { href: '/settings', icon: 'settings', label: t.settings, active: path === '/settings' },
   ];
+
   return (
     <nav aria-label={t.guide} className="fixed bottom-0 inset-x-0 z-30 bg-surface-container-lowest border-t border-outline-variant px-2 py-1.5 grid grid-cols-5 items-center" style={{ paddingBottom: 'max(6px, env(safe-area-inset-bottom))' }}>
       {items.map(it => (

@@ -1,4 +1,4 @@
--- Strong TV Guide — Production Schema, RLS Policies & Seed
+-- Strong TV Guide — Production Schema, RLS Policies, Realtime & Seed
 -- Schedule information ONLY (no streaming URLs, no playback tables/columns).
 
 create extension if not exists "pgcrypto";
@@ -22,6 +22,7 @@ create table if not exists public.channels (
   name_en text not null,
   name_ar text not null,
   category_id uuid references public.categories(id) on delete set null,
+  category_key text check (category_key is null or category_key <> 'news'),
   logo_url text,
   short_desc_ar text,
   short_desc_en text,
@@ -30,9 +31,10 @@ create table if not exists public.channels (
   updated_at timestamptz not null default now()
 );
 
--- 3. Host Profiles & Roles
+-- 3. Developer / Host Profiles & Roles (login via dev_number + password)
 create table if not exists public.host_profiles (
   user_id uuid primary key references auth.users(id) on delete cascade,
+  dev_number text not null unique,
   name text not null,
   email text not null unique,
   role text not null check (role in ('super_admin', 'host')),
@@ -81,7 +83,7 @@ create table if not exists public.now_overrides (
   updated_at timestamptz not null default now()
 );
 
--- 6. Announcements
+-- 6. Announcements / Broadcast Alerts
 create table if not exists public.announcements (
   id uuid primary key default gen_random_uuid(),
   title_ar text not null,
@@ -94,7 +96,7 @@ create table if not exists public.announcements (
   created_at timestamptz not null default now()
 );
 
--- 7. Network / White-Label Settings (single-row or tenant-scoped)
+-- 7. Network / White-Label Settings
 create table if not exists public.settings (
   id text primary key default 'global',
   network_name text not null default 'Strong',
@@ -125,7 +127,7 @@ create table if not exists public.audit_log (
 
 create index if not exists idx_audit_log_at on public.audit_log(at desc);
 
--- Helper functions for RLS (SECURITY DEFINER to avoid recursive policy lookups)
+-- Helper functions for RLS (SECURITY DEFINER)
 create or replace function public.is_super_admin()
 returns boolean
 language sql
@@ -169,7 +171,7 @@ alter table public.announcements enable row level security;
 alter table public.settings enable row level security;
 alter table public.audit_log enable row level security;
 
--- Viewers (anon + authenticated): read-only policies
+-- Viewers (anon + authenticated): strictly read-only policies
 create policy "categories_select_all" on public.categories
   for select using (true);
 
@@ -188,7 +190,7 @@ create policy "announcements_select_active" on public.announcements
 create policy "settings_select_all" on public.settings
   for select using (true);
 
--- Host policies: strictly scoped to assigned channels
+-- Developer / Host policies: strictly scoped to assigned channels
 create policy "programs_insert_assigned" on public.programs
   for insert with check (public.can_manage_channel(channel_number));
 
@@ -237,12 +239,13 @@ insert into public.categories (key, name_ar, name_en, color, sort_order) values
 on conflict (key) do nothing;
 
 -- Seed 44 channels STRONG HD 1 .. STRONG HD 44 (unassigned category initially)
-insert into public.channels (number, slug, name_en, name_ar, category_id, is_active, sort_order)
+insert into public.channels (number, slug, name_en, name_ar, category_id, category_key, is_active, sort_order)
 select
   n,
   'strong-hd-' || n,
   'STRONG HD ' || n,
   'STRONG HD ' || n,
+  null,
   null,
   true,
   n
@@ -253,3 +256,16 @@ on conflict (number) do nothing;
 insert into public.settings (id, network_name, primary_color, secondary_color, timezone, max_hosts, is_active)
 values ('global', 'Strong', '#E50914', '#0062A1', 'Africa/Cairo', 6, true)
 on conflict (id) do nothing;
+
+-- Seed initial announcement
+insert into public.announcements (title_ar, title_en, body_ar, body_en, is_active)
+values (
+  'مرحباً بكم في دليل قنوات Strong الرسمي',
+  'Welcome to the official Strong TV Guide',
+  'تابع مواعيد عرض جميع البرامج والمباريات على قنوات STRONG HD من 1 إلى 44 بتوقيت القاهرة.',
+  'Follow broadcast schedules across STRONG HD 1 through 44 in Cairo time.',
+  true
+);
+
+-- Enable Realtime for live viewer updates
+alter publication supabase_realtime add table public.channels, public.programs, public.announcements, public.settings;

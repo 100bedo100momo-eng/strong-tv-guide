@@ -50,12 +50,17 @@ export default function EPGGrid({ dateStr, categoryFilter, onSelectProgram, edit
 
   const byChannel = useMemo(() => {
     const map = new Map<string, Program[]>();
-    for (const ch of visibleChannels) map.set(ch.id, []);
+    const numToId = new Map<number, string>();
+    for (const ch of visibleChannels) {
+      map.set(ch.id, []);
+      numToId.set(ch.number, ch.id);
+    }
     for (const p of programs) {
-      if (!map.has(p.channel_id)) continue;
+      const targetId = map.has(p.channel_id) ? p.channel_id : (p.channel_number ? numToId.get(p.channel_number) : undefined);
+      if (!targetId) continue;
       const s = new Date(p.start_at).getTime(), e = new Date(p.end_at).getTime();
       if (e <= dayStart || s >= dayEnd) continue;
-      map.get(p.channel_id)!.push(p);
+      map.get(targetId)!.push(p);
     }
     for (const [k, v] of map) map.set(k, sortPrograms(v));
     return map;

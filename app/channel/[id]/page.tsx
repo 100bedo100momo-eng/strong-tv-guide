@@ -3,7 +3,7 @@ import { useMemo, useState } from 'react';
 import { useParams } from 'next/navigation';
 import { useStore } from '@/lib/store';
 import { getDict } from '@/lib/i18n';
-import { formatRange, todayCairo, addDays } from '@/lib/time';
+import { formatRange, todayCairo, addDays, dayStartISO } from '@/lib/time';
 import { sortPrograms, getNowAndNext } from '@/lib/schedule';
 import ProgramSheet from '@/components/ProgramSheet';
 import type { Program } from '@/lib/types';
@@ -18,9 +18,11 @@ export default function ChannelPage() {
   const ch = channels.find(c => c.id === id || String(c.number) === id);
   const list = useMemo(() => {
     if (!ch) return [];
-    return sortPrograms(programs.filter(p => p.channel_id === ch.id && p.start_at.slice(0, 10) === dateStr));
+    const sMs = new Date(dayStartISO(dateStr)).getTime();
+    const eMs = sMs + 24 * 3600 * 1000;
+    return sortPrograms(programs.filter(p => (p.channel_id === ch.id || p.channel_number === ch.number) && new Date(p.end_at).getTime() > sMs && new Date(p.start_at).getTime() < eMs));
   }, [programs, ch, dateStr]);
-  const { now, next } = useMemo(() => getNowAndNext(programs.filter(p => p.channel_id === ch?.id)), [programs, ch]);
+  const { now, next } = useMemo(() => getNowAndNext(programs.filter(p => p.channel_id === ch?.id || p.channel_number === ch?.number)), [programs, ch]);
   if (!ch) return <main className="flex-1 p-4"><p className="text-center font-body text-body-md text-on-surface-variant py-10">{t.noResults}</p></main>;
   const isFav = favorites.includes(ch.id);
   const days = [0, 1, 2, 3, 4, 5, 6].map(n => addDays(todayCairo(), n));

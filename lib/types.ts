@@ -17,7 +17,7 @@ export interface Program {
 }
 export interface NowOverride { channel_id: string; program_id: string | null; free_text: string | null; set_by: string; set_at: string; }
 export interface Announcement { id: string; title_ar: string; title_en: string; body_ar: string | null; body_en: string | null; is_active: boolean; starts_at: string | null; ends_at: string | null; }
-export interface HostProfile { user_id: string; name: string; email: string; role: 'super_admin' | 'host'; assigned_channels: number[]; is_active: boolean; }
+export interface HostProfile { user_id: string; dev_number?: string; name: string; email: string; role: 'super_admin' | 'host'; assigned_channels: number[]; is_active: boolean; }
 export interface AuditEntry { id: string; actor: string; action: string; entity: string; entity_id: string; before: unknown; after: unknown; at: string; }
 export interface Settings { network_name: string; logo_url: string | null; primary_color: string; secondary_color: string; default_lang: 'ar' | 'en'; timezone: string; max_hosts: number; contact_url: string | null; is_active: boolean; }
 export type Lang = 'ar' | 'en';

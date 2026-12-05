@@ -20,7 +20,9 @@ function TimelineInner() {
   const [bulk, setBulk] = useState({ copyTo: addDays(todayCairo(), 1), shiftMin: 0 });
 
   const ch = channels.find(c => c.number === chNum);
-  const dayList = useMemo(() => sortPrograms(programs.filter(p => p.channel_id === ch?.id && p.start_at.slice(0, 10) === dateStr)), [programs, ch, dateStr]);
+  const dayStartMs = useMemo(() => new Date(dayStartISO(dateStr)).getTime(), [dateStr]);
+  const dayEndMs = dayStartMs + 24 * 3600 * 1000;
+  const dayList = useMemo(() => sortPrograms(programs.filter(p => (p.channel_id === ch?.id || p.channel_number === chNum) && new Date(p.start_at).getTime() >= dayStartMs && new Date(p.start_at).getTime() < dayEndMs)), [programs, ch, chNum, dayStartMs, dayEndMs]);
   const overlaps = useMemo(() => findOverlaps(dayList), [dayList]);
   const gaps = useMemo(() => findGaps(dayList, dayStartISO(dateStr), dayStartISO(addDays(dateStr, 1))), [dayList, dateStr]);
   const editable = canEditChannel(chNum);

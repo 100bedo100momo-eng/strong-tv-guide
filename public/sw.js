@@ -1,5 +1,5 @@
-const CACHE = 'strong-v1';
-const CORE = ['/', '/now', '/search', '/favorites', '/settings', '/manifest.webmanifest', '/brand/icon.svg'];
+const CACHE = 'strong-v2';
+const CORE = ['/', '/now', '/alerts', '/search', '/favorites', '/settings', '/manifest.webmanifest', '/brand/icon.svg'];
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(CORE)).then(() => self.skipWaiting()));
 });
@@ -9,6 +9,7 @@ self.addEventListener('activate', (e) => {
 self.addEventListener('fetch', (e) => {
   const url = new URL(e.request.url);
   if (e.request.method !== 'GET') return;
+  if (url.pathname.startsWith('/api/dev') || url.pathname.startsWith('/admin') || url.pathname.startsWith('/dev')) return;
   if (url.pathname.startsWith('/api/')) {
     e.respondWith(fetch(e.request).then(res => {
       const copy = res.clone();
